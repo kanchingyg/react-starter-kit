@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run --silent flaregate -- hook stop",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

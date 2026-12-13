@@ -60,9 +60,14 @@
     "db:typecheck": "bun --cwd db typecheck",
     "infra:check": "terraform fmt -check -recursive infra/ && for root in infra/envs/*/; do test -f \"$root/.terraform.lock.hcl\" && terraform -chdir=\"$root\" init -backend=false -input=false -lockfile=readonly && terraform -chdir=\"$root\" validate || exit 1; done",
     "infra:staging": "terraform -chdir=infra/envs/staging",
-    "infra:production": "terraform -chdir=infra/envs/production"
+    "infra:production": "terraform -chdir=infra/envs/production",
+    "flaregate": "npx -y --package=github:kanchingyg/flaregate#9b204ae9cd57 flaregate",
+    "check": "bun run --silent flaregate -- check",
+    "ship": "bun run --silent flaregate -- ship",
+    "verify": "bun run --silent flaregate -- verify"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@vitest/coverage-v8": "~5.0.0",
     "@ws-kit/zod": "^0.10.2",
     "gh-pages": "^6.3.0",
